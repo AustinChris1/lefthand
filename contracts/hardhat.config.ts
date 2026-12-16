@@ -4,6 +4,12 @@ import { configVariable, defineConfig } from 'hardhat/config';
 
 import templateTasks from './tasks/index.js';
 
+// A local .env deployer key wins over the keystore, so deploys need no password prompt.
+try {
+  process.loadEnvFile('.env');
+} catch {}
+const envKey = process.env.BSC_TESTNET_PRIVATE_KEY;
+
 export default defineConfig({
   plugins: [hardhatToolboxViemPlugin, fhevmPlugin, templateTasks],
   solidity: {
@@ -46,7 +52,7 @@ export default defineConfig({
       chainId: 97,
       // Public endpoint, not a secret; override with BSC_TESTNET_RPC_URL in the environment.
       url: process.env.BSC_TESTNET_RPC_URL ?? 'https://bsc-testnet-rpc.publicnode.com',
-      accounts: [configVariable('BSC_TESTNET_PRIVATE_KEY')],
+      accounts: [envKey ?? configVariable('BSC_TESTNET_PRIVATE_KEY')],
     },
   },
   verify: {
