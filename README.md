@@ -66,7 +66,7 @@ Details and limits: [docs/privacy.md](docs/privacy.md).
 
 ## Proof it works
 
-- 14 contract tests and 28 web tests: [docs/testing.md](docs/testing.md).
+- 14 contract tests and 31 web tests: [docs/testing.md](docs/testing.md).
 - A 60-household gas benchmark on testnet: [docs/mainnet.md](docs/mainnet.md).
 - The tour was run end to end in a browser on testnet with a fresh wallet.
 

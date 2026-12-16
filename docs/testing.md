@@ -25,7 +25,7 @@ Runs against Zama's FHEVM mock in Hardhat.
 | Program ownership | Only the program's agency can enroll into it |
 | Closed round | No enrollments or new programs after the round closes |
 
-## Web: 28 tests
+## Web: 31 tests
 
 ```bash
 cd web && pnpm install && pnpm test
@@ -38,6 +38,7 @@ cd web && pnpm install && pnpm test
 | `src/lib/receipts.test.ts` | Privacy receipts agree with the contract's permissions |
 | `src/lib/report.test.ts` | Report re-check rejects any altered total; tour data is valid |
 | `src/lib/scale.test.ts` | Gas fit and median used on the landing page |
+| `src/lib/hidden.test.ts` | Test data is hidden from public views, real programs are not |
 | `api/_rules.test.ts` | Gas drip address check, IP parsing and cooldown |
 
 ## Live testnet runs

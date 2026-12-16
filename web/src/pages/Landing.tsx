@@ -7,6 +7,7 @@ import {
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Readiness } from '../components/Readiness'
+import { hiddenProgram } from '../lib/hidden'
 import { ActivityFeed } from '../components/ActivityFeed'
 import { Logo, Mark } from '../components/Mark'
 import { CountUp, Rise, ThemeToggle, cx } from '../components/ui'
@@ -94,11 +95,13 @@ const problems = [
 function LiveStrip() {
   const { data } = useProtocol()
   if (!isDeployed) return null
-  const settled = data?.programs.reduce((a, p) => a + p.settled, 0) ?? 0
-  const ids = data?.rounds.reduce((a, r) => a + Number(r.identifiers), 0) ?? 0
-  const disbursed = data ? Object.values(data.reports).reduce((a, r) => a + Number(r.verified?.disbursed ?? 0n), 0) / 1e6 : 0
+  const progs = data?.programs.filter((p) => !hiddenProgram(p.id)) ?? []
+  const settled = progs.reduce((a, p) => a + p.settled, 0)
+  // One sealed ID per enrollment.
+  const ids = data?.households.filter((h) => !hiddenProgram(h.programId)).length ?? 0
+  const disbursed = data ? progs.reduce((a, p) => a + Number(data.reports[p.id.toString()]?.verified?.disbursed ?? 0n), 0) / 1e6 : 0
   const stats = [
-    { icon: Building2, k: 'agencies', n: data ? new Set(data.programs.map((p) => p.agency.toLowerCase())).size : 0 },
+    { icon: Building2, k: 'agencies', n: new Set(progs.map((p) => p.agency.toLowerCase())).size },
     { icon: Fingerprint, k: 'sealed IDs', n: ids },
     { icon: ShieldCheck, k: 'households settled', n: settled },
     { icon: BadgeCheck, k: 'ltUSD proven disbursed', n: disbursed },

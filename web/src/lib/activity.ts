@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { type Address, type Hex, parseAbiItem } from 'viem'
 import deployment from '../deployment.json'
 import { lefthandAddress } from './config'
+import { hiddenActivity } from './hidden'
 import { publicClient } from './wallet'
 
 const events = [
@@ -54,7 +55,7 @@ async function load(limit: number): Promise<Activity[]> {
     )
     for (const logs of batches)
       for (const l of logs)
-        out.push({ kind: KIND[l.eventName], block: l.blockNumber, tx: l.transactionHash, logIndex: l.logIndex, args: l.args as Record<string, unknown> })
+        if (!hiddenActivity(l.args as Record<string, unknown>)) out.push({ kind: KIND[l.eventName], block: l.blockNumber, tx: l.transactionHash, logIndex: l.logIndex, args: l.args as Record<string, unknown> })
   }
   out.sort((a, b) => (a.block === b.block ? b.logIndex - a.logIndex : a.block > b.block ? -1 : 1))
   const top = out.slice(0, limit)
