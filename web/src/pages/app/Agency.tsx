@@ -161,7 +161,7 @@ export default function Agency() {
                     <div className="mt-5">
                       <div className="mb-1 flex items-center gap-2 text-sm font-semibold"><Users className="size-4" />Households</div>
                       {data.households.filter((h) => h.programId === p.id).reverse().map((h) => (
-                        <HouseholdRow key={h.id.toString()} h={h} fields={['entitlement', 'duplicate', 'payout']} />
+                        <HouseholdRow key={h.id.toString()} h={h} fields={['entitlement', 'duplicate', 'payout']} program={p} />
                       ))}
                     </div>
                   </Card>

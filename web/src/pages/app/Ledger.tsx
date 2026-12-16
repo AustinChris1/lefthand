@@ -1,5 +1,6 @@
 import { BadgeCheck, Ban, CircleDollarSign, FileLock2, Fingerprint, Gauge, Landmark, Layers, Megaphone, ShieldCheck, Users, Wallet } from 'lucide-react'
-import { Gate, Loader, ProgramHeader } from '../../components/app'
+import { ActivityFeed } from '../../components/ActivityFeed'
+import { Gate, HouseholdRow, Loader, ProgramHeader, TotalsInspect } from '../../components/app'
 import { Button, Card, Chip, CountUp, Empty, Rise, SectionTitle, TxLine, useTx } from '../../components/ui'
 import { publicDecrypt } from '../../lib/fhe'
 import { type Program, type ProgramReports, send, useProtocol } from '../../lib/protocol'
@@ -50,6 +51,7 @@ function ReportBlock({ p, r }: { p: Program; r: ProgramReports }) {
         </div>
       )}
       <div className="mt-3 flex flex-wrap gap-2">
+        <TotalsInspect program={p} />
         {canPublish && account && (
           <Button variant="ghost" busy={tx.busy} icon={<Megaphone className="size-4" />}
             onClick={() => tx.run(async (note) => { note('Opening totals for public decryption'); return send(wallet!, 'lefthand', 'publishReport', [p.id]) })}>
@@ -100,21 +102,36 @@ export default function Ledger() {
         </div>
       </Rise>
       {error && <p className="mb-4 text-sm text-warn">{error}</p>}
-      {!data ? (
-        <Loader />
-      ) : data.programs.length === 0 ? (
-        <Card><Empty icon={<Layers className="size-8" />} text="No programs yet" /></Card>
-      ) : (
-        <div className="grid gap-4">
-          {data.programs.map((p, i) => (
-            <Rise key={p.id.toString()} delay={i * 0.05}>
-              <Card>
-                <ProgramHeader p={p} agencyName={data.agencyNames[p.agency.toLowerCase()]} />
-                <ReportBlock p={p} r={data.reports[p.id.toString()]} />
-              </Card>
-            </Rise>
-          ))}
-        </div>
+      <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_360px]">
+        {!data ? (
+          <Loader />
+        ) : data.programs.length === 0 ? (
+          <Card><Empty icon={<Layers className="size-8" />} text="No programs yet" /></Card>
+        ) : (
+          <div className="grid gap-4">
+            {data.programs.map((p, i) => (
+              <Rise key={p.id.toString()} delay={i * 0.05}>
+                <Card>
+                  <ProgramHeader p={p} agencyName={data.agencyNames[p.agency.toLowerCase()]} />
+                  <ReportBlock p={p} r={data.reports[p.id.toString()]} />
+                </Card>
+              </Rise>
+            ))}
+          </div>
+        )}
+        <Rise delay={0.1}>
+          <ActivityFeed names={data?.agencyNames ?? {}} />
+        </Rise>
+      </div>
+      {data && data.households.length > 0 && (
+        <Rise className="mt-10">
+          <SectionTitle icon={<Users className="size-4" />} title="Households" hint="Public: status and address. Sealed: everything else." />
+          <Card>
+            {[...data.households].reverse().map((h) => (
+              <HouseholdRow key={h.id.toString()} h={h} fields={[]} program={data.programs[Number(h.programId)]} />
+            ))}
+          </Card>
+        </Rise>
       )}
       {data && data.rounds.length > 0 && (
         <Rise className="mt-10">

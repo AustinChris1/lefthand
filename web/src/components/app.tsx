@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion'
+import { AnimatePresence, motion } from 'framer-motion'
 import { Ban, CircleDollarSign, Copy, Eye, Fingerprint, Gauge, Hourglass, Plug, ShieldCheck, ShieldX, Users, Wallet } from 'lucide-react'
 import { type ReactNode, useState } from 'react'
 import type { Address, Hex } from 'viem'
@@ -8,6 +8,7 @@ import { userDecrypt } from '../lib/fhe'
 import { addrUrl, errMsg, fromUnits, short } from '../lib/format'
 import { type Household, type Program, send, statusLabel } from '../lib/protocol'
 import { publicClient, useWallet } from '../lib/wallet'
+import { InspectButton, Inspector } from './Inspector'
 import { MarkPulse } from './Mark'
 import { Button, Chip, Sealed, cx } from './ui'
 
@@ -127,6 +128,7 @@ export function ProgramTotals({ program }: { program: Program }) {
       </div>
       <div className="mt-3 flex items-center gap-3">
         <Button variant="ghost" busy={busy} icon={<Eye className="size-4" />} onClick={reveal}>Reveal totals</Button>
+        <TotalsInspect program={program} />
         {err && <span className="text-sm text-warn">{err}</span>}
       </div>
     </div>
@@ -140,8 +142,9 @@ export function StatusChip({ h }: { h: Household }) {
 }
 
 /** One household with in-place reveal of the fields the viewer's ACL allows. */
-export function HouseholdRow({ h, fields }: { h: Household; fields: ('entitlement' | 'duplicate' | 'payout')[] }) {
+export function HouseholdRow({ h, fields, program }: { h: Household; fields: ('entitlement' | 'duplicate' | 'payout')[]; program?: Program }) {
   const { wallet } = useWallet()
+  const [inspect, setInspect] = useState(false)
   const [vals, setVals] = useState<Record<string, bigint | boolean | undefined>>({})
   const [busy, setBusy] = useState(false)
   const [err, setErr] = useState<string>()
@@ -192,9 +195,24 @@ export function HouseholdRow({ h, fields }: { h: Household; fields: ('entitlemen
       </div>
       <div className={cx('ml-auto flex items-center gap-2')}>
         {h.status === 1 && <Button variant="ghost" busy={busy} onClick={advance}>Continue check</Button>}
-        <Button variant="ghost" busy={busy} icon={<Eye className="size-4" />} onClick={reveal} aria-label="Reveal">Reveal</Button>
+        <InspectButton onClick={() => setInspect(true)} />
+        {fields.length > 0 && <Button variant="ghost" busy={busy} icon={<Eye className="size-4" />} onClick={reveal} aria-label="Reveal">Reveal</Button>}
       </div>
       {err && <span className="w-full text-sm text-warn">{err}</span>}
+      <AnimatePresence>
+        {inspect && (
+          <Inspector
+            title={`Household #${h.id.toString()}`}
+            fields={[
+              { label: 'Entitlement', type: 'euint64', handle: h.entitlement },
+              { label: 'Duplicate flag', type: 'ebool', handle: h.duplicate },
+              { label: 'Payout', type: 'euint64', handle: h.payout },
+            ]}
+            parties={{ agency: program?.agency, auditor: program && !/^0x0+$/.test(program.auditor) ? program.auditor : undefined, recipient: h.recipient }}
+            onClose={() => setInspect(false)}
+          />
+        )}
+      </AnimatePresence>
     </div>
   )
 }
@@ -215,5 +233,31 @@ export function ProgramHeader({ p, agencyName }: { p: Program; agencyName?: stri
       </div>
       <Chip icon={<span className="cipher">#</span>}>{p.id.toString()}</Chip>
     </div>
+  )
+}
+
+/** Opens the live ACL inspector for a program's six encrypted totals. */
+export function TotalsInspect({ program }: { program: Program }) {
+  const [open, setOpen] = useState(false)
+  const [handles, setHandles] = useState<Hex[]>()
+  async function go() {
+    const h = (await publicClient.readContract({ address: lefthandAddress!, abi: lefthandAbi, functionName: 'getProgramTotals', args: [program.id] })) as unknown as Hex[]
+    setHandles([...h])
+    setOpen(true)
+  }
+  return (
+    <>
+      <InspectButton onClick={go} />
+      <AnimatePresence>
+        {open && handles && (
+          <Inspector
+            title={`${program.name}: totals`}
+            fields={TOTAL_LABELS.map((t, i) => ({ label: t.k, type: 'euint64', handle: handles[i] }))}
+            parties={{ agency: program.agency, auditor: /^0x0+$/.test(program.auditor) ? undefined : program.auditor }}
+            onClose={() => setOpen(false)}
+          />
+        )}
+      </AnimatePresence>
+    </>
   )
 }

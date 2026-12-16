@@ -25,7 +25,7 @@ export default function Recipient() {
           return (
             <div key={h.id.toString()}>
               <div className="pt-3 text-sm font-semibold">{p?.name}</div>
-              <HouseholdRow h={h} fields={['payout']} />
+              <HouseholdRow h={h} fields={['payout']} program={p} />
             </div>
           )
         })}
