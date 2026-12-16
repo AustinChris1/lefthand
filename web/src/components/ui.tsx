@@ -17,7 +17,7 @@ export function Button({ variant = 'solid', icon, busy, className, children, dis
       className={cx(
         'inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-5 text-sm font-semibold transition-[transform,background-color,opacity] duration-150 active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-50',
         variant === 'solid' && 'bg-ink text-ground hover:opacity-90',
-        variant === 'accent' && 'bg-accent text-white hover:bg-accent-deep',
+        variant === 'accent' && 'bg-accent text-on-accent hover:bg-accent-deep',
         variant === 'ghost' && 'border border-line bg-transparent hover:bg-panel',
         className,
       )}

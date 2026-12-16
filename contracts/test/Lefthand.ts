@@ -195,7 +195,7 @@ void describe('Lefthand', async function () {
     // Program B holds 300; first household gets 150, second 150, third is underfunded.
     const ids = [] as bigint[];
     for (let i = 0; i < 3; i++) {
-      ids.push(await enroll(agencyB, programB, people[3 + i].account.address, usd(150), `NID-B-${i}`));
+      ids.push(await enroll(agencyB, programB, people[3 + i].account.address, usd(150), `NID-B-${String(i)}`));
     }
     assert.equal(await payoutAs(ids[0], people[3].account.address), usd(150));
     assert.equal(await payoutAs(ids[1], people[4].account.address), usd(150));
@@ -206,13 +206,13 @@ void describe('Lefthand', async function () {
     // Program A has 2 settled households so far: below MIN_REPORT_COHORT (5).
     await assert.rejects(lefthand.write.publishReport([programA]));
     for (let i = 0; i < 3; i++) {
-      await enroll(agencyA, programA, people[6 + i].account.address, usd(100 + i), `NID-A-${i}`);
+      await enroll(agencyA, programA, people[6 + i].account.address, usd(100 + i), `NID-A-${String(i)}`);
     }
     await waitFor(await lefthand.write.publishReport([programA], { account: donor.account }));
 
     const [handles] = await lefthand.read.getPendingReport([programA]);
     const { clearValues, checkSignaturesArgs } = await fhevm.client.decryptPublicValuesWithSignatures({
-      encryptedValues: handles as Hex[],
+      encryptedValues: handles,
     });
     assert.equal(clearValues.length, 6);
 
@@ -237,12 +237,12 @@ void describe('Lefthand', async function () {
 
   void it('rejects forged report cleartexts', async function () {
     for (let i = 0; i < 5; i++) {
-      await enroll(agencyA, programA, people[9 + i].account.address, usd(10), `NID-forge-${i}`);
+      await enroll(agencyA, programA, people[9 + i].account.address, usd(10), `NID-forge-${String(i)}`);
     }
     await waitFor(await lefthand.write.publishReport([programA]));
     const [handles] = await lefthand.read.getPendingReport([programA]);
     const { checkSignaturesArgs } = await fhevm.client.decryptPublicValuesWithSignatures({
-      encryptedValues: handles as Hex[],
+      encryptedValues: handles,
     });
     const forged = ('0x' + '00'.repeat(31) + '01' + checkSignaturesArgs.abiEncodedCleartexts.slice(66)) as Hex;
     await assert.rejects(
@@ -264,7 +264,7 @@ void describe('Lefthand', async function () {
 
     const filler = people[0].account.address;
     for (let i = 0; i < 49; i++) {
-      await enroll(agencyA, bigProgram, filler, 0n, `filler-${i}`);
+      await enroll(agencyA, bigProgram, filler, 0n, `filler-${String(i)}`);
     }
     // Index 49 duplicates index 48, which only the continuation call compares (first call covers 0..47).
     const recipient = people[14].account.address;

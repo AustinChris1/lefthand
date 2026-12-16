@@ -7,7 +7,7 @@ export function Mark({ size = 32, className = '', animate = false }: { size?: nu
       <svg viewBox="0 0 64 64" width={size} height={size} className={className} aria-hidden="true">
         <path d="M12 12 H20 V44 H28 V52 H12 Z" fill="none" stroke="currentColor" strokeWidth={4} strokeLinejoin="round" />
         <path d="M54 10 H42 V42 H34 V54 H54 Z" fill="currentColor" />
-        <circle cx="32" cy="30" r="6" fill="#E0592A" />
+        <circle cx="32" cy="30" r="6" fill="var(--accent)" />
       </svg>
     )
   }
@@ -34,7 +34,7 @@ export function Mark({ size = 32, className = '', animate = false }: { size?: nu
         cx="32"
         cy="30"
         r="6"
-        fill="#E0592A"
+        fill="var(--accent)"
         initial={{ scale: 0, y: -14 }}
         animate={{ scale: 1, y: 0 }}
         transition={{ type: 'spring', stiffness: 260, damping: 14, delay: 1.0 }}
@@ -63,7 +63,7 @@ export function MarkPulse({ size = 40 }: { size?: number }) {
         cx="32"
         cy="30"
         r="6"
-        fill="#E0592A"
+        fill="var(--accent)"
         animate={{ y: [0, -6, 0] }}
         transition={{ duration: 1.2, repeat: Infinity, ease: 'easeInOut' }}
       />

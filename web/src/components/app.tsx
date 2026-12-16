@@ -57,7 +57,7 @@ export function Ring({ value, total, size = 44 }: { value: number; total: number
     <svg width={size} height={size} viewBox="0 0 44 44" aria-label={`${value} of ${total}`} role="img">
       <circle cx="22" cy="22" r={r} fill="none" stroke="var(--line)" strokeWidth="5" />
       <motion.circle
-        cx="22" cy="22" r={r} fill="none" stroke="#E0592A" strokeWidth="5" strokeLinecap="round"
+        cx="22" cy="22" r={r} fill="none" stroke="var(--accent)" strokeWidth="5" strokeLinecap="round"
         strokeDasharray={c} initial={{ strokeDashoffset: c }} animate={{ strokeDashoffset: c * (1 - pct) }}
         transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }} transform="rotate(-90 22 22)"
       />

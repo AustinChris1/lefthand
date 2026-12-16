@@ -13,8 +13,10 @@
   --color-panel-2: var(--panel-2);
   --color-muted: var(--muted);
   --color-line: var(--line);
-  --color-accent: #e0592a;
-  --color-accent-deep: #b8431c;
+  --color-accent: var(--accent);
+  --color-accent-deep: var(--accent-deep);
+  --color-accent-2: var(--accent-2);
+  --color-on-accent: var(--on-accent);
   --color-ok: var(--ok);
   --color-warn: var(--warn);
 }
@@ -28,7 +30,33 @@
   --line: #d3d0c7;
   --ok: #1d7a52;
   --warn: #9a5b00;
+  /* Palette A, teal and gold (default) */
+  --accent: #0b7a6b;
+  --accent-deep: #085c51;
+  --accent-2: #b07a0c;
+  --on-accent: #ffffff;
   color-scheme: light;
+}
+
+.dark {
+  --accent: #2bc4aa;
+  --accent-deep: #1fa08a;
+  --accent-2: #e8b04a;
+  --on-accent: #0b1210;
+}
+
+[data-palette='indigo'] {
+  --accent: #4f46e5;
+  --accent-deep: #3b33c4;
+  --accent-2: #0e8f63;
+  --on-accent: #ffffff;
+}
+
+[data-palette='indigo'].dark {
+  --accent: #8b85ff;
+  --accent-deep: #6d66f0;
+  --accent-2: #3dd6a0;
+  --on-accent: #0b1210;
 }
 
 .dark {
@@ -52,8 +80,8 @@ body {
 }
 
 ::selection {
-  background: #e0592a;
-  color: #fff;
+  background: var(--accent);
+  color: var(--on-accent);
 }
 
 .cipher {

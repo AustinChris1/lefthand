@@ -7,7 +7,9 @@ import templateTasks from './tasks/index.js';
 // A local .env deployer key wins over the keystore, so deploys need no password prompt.
 try {
   process.loadEnvFile('.env');
-} catch {}
+} catch {
+  // No .env: fall back to the keystore.
+}
 const envKey = process.env.BSC_TESTNET_PRIVATE_KEY;
 
 export default defineConfig({

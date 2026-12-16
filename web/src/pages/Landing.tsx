@@ -45,7 +45,7 @@ function Hero() {
     <section className="relative mx-auto grid max-w-6xl items-center gap-10 px-4 pb-20 pt-10 sm:px-6 lg:grid-cols-[1.1fr_1fr] lg:pt-16">
       <div>
         <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="mb-6 inline-flex items-center gap-2 rounded-full border border-line px-3 py-1.5 text-xs font-medium">
-          <Lock className="size-3.5 text-accent" /> Zama FHE · BNB Chain
+          <Lock className="size-3.5 text-accent-2" /> Zama FHE · BNB Chain
         </motion.div>
         <motion.h1
           initial={{ opacity: 0, y: 16 }}
@@ -74,7 +74,7 @@ function Hero() {
           <Mark size={240} animate />
         </div>
         <FloatChip icon={<Lock className="size-3.5 text-accent" />} label="entitlement" className="left-0 top-10" delay={1.2} />
-        <FloatChip icon={<Fingerprint className="size-3.5 text-accent" />} label="id hash" className="right-0 bottom-24" delay={1.5} />
+        <FloatChip icon={<Fingerprint className="size-3.5 text-accent-2" />} label="id hash" className="right-0 bottom-24" delay={1.5} />
         <FloatChip icon={<Send className="size-3.5 text-accent" />} label="payout" className="bottom-8 left-6" delay={1.8} />
       </div>
     </section>
@@ -94,7 +94,7 @@ function Problems() {
         {problems.map((p, i) => (
           <Rise key={p.t} delay={i * 0.07}>
             <div className="h-full rounded-3xl border border-line p-6">
-              <p.icon className="size-7 text-accent" />
+              <p.icon className="size-7 text-accent-2" />
               <h3 className="mt-4 font-display text-2xl font-bold">{p.t}</h3>
               <p className="mt-1 text-muted">{p.d}</p>
             </div>
@@ -147,7 +147,7 @@ function HowItWorks() {
         <div className="relative mx-4 mt-16 hidden h-1 md:block">
           <div className="absolute inset-0 rounded-full bg-ground/15" />
           <div className="how-line absolute inset-0 origin-left rounded-full bg-accent" style={reduce ? { transform: 'scaleX(1)' } : undefined} />
-          <div className="how-gift absolute top-1/2 size-5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent shadow-[0_0_0_6px_rgba(224,89,42,0.25)]" />
+          <div className="how-gift absolute top-1/2 size-5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent shadow-[0_0_0_6px_color-mix(in_oklab,var(--accent)_25%,transparent)]" />
         </div>
         <div className="mt-10 grid gap-4 md:grid-cols-5">
           {steps.map((s, i) => {
@@ -186,7 +186,7 @@ function DedupDemo() {
         {[{ name: 'Agency A', rows: a, hit: 3 }, null, { name: 'Agency B', rows: b, hit: 1 }].map((col, ci) =>
           col === null ? (
             <motion.div key="mid" initial={{ scale: 0.6, opacity: 0 }} whileInView={{ scale: 1, opacity: 1 }} viewport={{ once: true }} transition={{ delay: 0.9, type: 'spring' }}
-              className="mx-auto grid size-20 place-items-center rounded-full bg-accent text-white">
+              className="mx-auto grid size-20 place-items-center rounded-full bg-accent text-on-accent">
               <ShieldX className="size-8" />
             </motion.div>
           ) : (
@@ -196,12 +196,11 @@ function DedupDemo() {
                 {col.rows.map((r, i) => (
                   <motion.div
                     key={r + i}
-                    initial={{ backgroundColor: 'rgba(224,89,42,0)' }}
-                    whileInView={i === col.hit ? { backgroundColor: ['rgba(224,89,42,0)', 'rgba(224,89,42,0.18)'] } : {}}
-                    viewport={{ once: true }}
-                    transition={{ delay: 0.7, duration: 0.6 }}
-                    className="flex items-center gap-2 rounded-xl px-3 py-2"
+                    className="relative isolate flex items-center gap-2 overflow-hidden rounded-xl px-3 py-2"
                   >
+                    {i === col.hit && (
+                      <motion.span aria-hidden="true" className="absolute inset-0 -z-10 bg-accent/20" initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }} transition={{ delay: 0.7, duration: 0.6 }} />
+                    )}
                     <Lock className="size-3.5 text-muted" />
                     <span className="cipher text-sm">{r}</span>
                     {i === col.hit && <span className="ml-auto text-xs font-semibold text-accent">match</span>}
@@ -260,7 +259,7 @@ function Matrix() {
                 <td className="rounded-l-2xl bg-panel px-4 py-3 font-medium">{row.k}</td>
                 {row.v.map((v, i) => (
                   <td key={i} className={cx('bg-panel py-3 text-center', i === row.v.length - 1 && 'rounded-r-2xl')}>
-                    {v === 1 ? <Eye className="mx-auto size-5 text-ok" aria-label="can see" /> : v === 2 ? <BadgeCheck className="mx-auto size-5 text-accent" aria-label="after a verified report" /> : <Lock className="mx-auto size-5 text-muted/60" aria-label="sealed" />}
+                    {v === 1 ? <Eye className="mx-auto size-5 text-ok" aria-label="can see" /> : v === 2 ? <BadgeCheck className="mx-auto size-5 text-accent-2" aria-label="after a verified report" /> : <Lock className="mx-auto size-5 text-muted/60" aria-label="sealed" />}
                   </td>
                 ))}
               </motion.tr>
@@ -270,7 +269,7 @@ function Matrix() {
       </div>
       <div className="mt-4 flex flex-wrap gap-4 text-xs text-muted">
         <span className="inline-flex items-center gap-1.5"><Eye className="size-4 text-ok" />decrypts</span>
-        <span className="inline-flex items-center gap-1.5"><BadgeCheck className="size-4 text-accent" />after a 5-household report</span>
+        <span className="inline-flex items-center gap-1.5"><BadgeCheck className="size-4 text-accent-2" />after a 5-household report</span>
         <span className="inline-flex items-center gap-1.5"><Lock className="size-4" />sealed</span>
       </div>
     </section>
@@ -289,7 +288,7 @@ function Stack() {
       <div className="flex flex-wrap justify-center gap-3">
         {items.map((it, i) => (
           <Rise key={it.t} delay={i * 0.05}>
-            <span className="inline-flex items-center gap-2 rounded-full border border-line px-4 py-2 text-sm"><it.icon className="size-4 text-accent" />{it.t}</span>
+            <span className="inline-flex items-center gap-2 rounded-full border border-line px-4 py-2 text-sm"><it.icon className="size-4 text-accent-2" />{it.t}</span>
           </Rise>
         ))}
       </div>
@@ -322,7 +321,7 @@ export default function Landing() {
           <div className="flex flex-col items-center gap-6 rounded-[2.5rem] bg-panel px-6 py-16 text-center">
             <Mark size={72} />
             <h2 className="font-display text-4xl font-extrabold tracking-tight sm:text-5xl">Aid that protects the people it reaches.</h2>
-            <Link to="/app" className="group inline-flex min-h-12 items-center gap-2 rounded-full bg-accent px-6 font-semibold text-white">
+            <Link to="/app" className="group inline-flex min-h-12 items-center gap-2 rounded-full bg-accent px-6 font-semibold text-on-accent">
               Try it on BSC testnet <ArrowRight className="size-4 transition group-hover:translate-x-0.5" />
             </Link>
           </div>
