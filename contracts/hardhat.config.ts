@@ -44,7 +44,8 @@ export default defineConfig({
       type: 'http',
       chainType: 'l1',
       chainId: 97,
-      url: configVariable('BSC_TESTNET_RPC_URL'),
+      // Public endpoint, not a secret; override with BSC_TESTNET_RPC_URL in the environment.
+      url: process.env.BSC_TESTNET_RPC_URL ?? 'https://bsc-testnet-rpc.publicnode.com',
       accounts: [configVariable('BSC_TESTNET_PRIVATE_KEY')],
     },
   },
