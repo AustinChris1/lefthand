@@ -11,6 +11,9 @@ function idHash(identity: string): bigint {
 
 const usd = (n: number) => BigInt(Math.round(n * 1e6));
 const CAP = usd(150);
+// Live limits read from Zama's HCULimit contract on BSC testnet.
+const MAX_HCU_PER_TX = 20_000_000;
+const MAX_HCU_DEPTH_PER_TX = 5_000_000;
 
 void describe('Lefthand', async function () {
   const connection = await network.create();
@@ -23,6 +26,7 @@ void describe('Lefthand', async function () {
   let roundId: bigint;
   let programA: bigint;
   let programB: bigint;
+  let lastEnrollTx: Hex;
 
   async function waitFor(hash: Hex) {
     return publicClient.waitForTransactionReceipt({ hash });
@@ -56,7 +60,7 @@ void describe('Lefthand', async function () {
     });
     const householdId = await lefthand.read.householdCount();
     await waitFor(
-      await lefthand.write.enroll(
+      (lastEnrollTx = await lefthand.write.enroll(
         [
           programId,
           recipient,
@@ -65,7 +69,7 @@ void describe('Lefthand', async function () {
           inputProof,
         ],
         { account: agency.account },
-      ),
+      )),
     );
     return householdId;
   }
@@ -266,6 +270,11 @@ void describe('Lefthand', async function () {
     for (let i = 0; i < 49; i++) {
       await enroll(agencyA, bigProgram, filler, 0n, `filler-${String(i)}`);
     }
+    // Index 48 runs the full 48 comparisons and settles in one tx: the heaviest enroll there is.
+    const heaviest = await fhevm.computeTransactionHCU(lastEnrollTx);
+    assert.ok(heaviest.globalHCU < MAX_HCU_PER_TX, `HCU ${String(heaviest.globalHCU)}`);
+    assert.ok(heaviest.maxHCUDepth < MAX_HCU_DEPTH_PER_TX, `depth ${String(heaviest.maxHCUDepth)}`);
+    console.log(`      heaviest enroll: ${String(heaviest.globalHCU)} HCU, depth ${String(heaviest.maxHCUDepth)}`);
     // Index 49 duplicates index 48, which only the continuation call compares (first call covers 0..47).
     const recipient = people[14].account.address;
     const id = await enroll(agencyA, bigProgram, recipient, usd(50), 'filler-48');
@@ -278,5 +287,67 @@ void describe('Lefthand', async function () {
     assert.equal(h.status, 2);
     assert.equal(await duplicateAs(id, agencyA.account.address), true);
     assert.equal(await payoutAs(id, recipient), 0n);
+  });
+  void it('lets one wallet act as agency, auditor and recipient, which is the guided demo path', async function () {
+    const judge = people[13];
+    const before = await balanceOf(judge.account.address);
+    await waitFor(await lefthand.write.setSelfServeAgencies([true], { account: coordinator.account }));
+    await waitFor(await lefthand.write.joinAsAgency(['Judge relief'], { account: judge.account }));
+    await waitFor(await lefthand.write.setSelfServeAgencies([false], { account: coordinator.account }));
+    const program = await lefthand.read.programCount();
+    await waitFor(
+      await lefthand.write.createProgram(['Judge program', token.address, roundId, CAP, judge.account.address], {
+        account: judge.account,
+      }),
+    );
+    await fund(program, usd(200));
+
+    const first = await enroll(judge, program, judge.account.address, usd(80), 'JUDGE-ID-1');
+    assert.equal(await payoutAs(first, judge.account.address), usd(80));
+    // Same person again: caught, paid an encrypted zero.
+    const again = await enroll(judge, program, judge.account.address, usd(80), ' judge-id-1');
+    assert.equal(await duplicateAs(again, judge.account.address), true);
+    assert.equal(await payoutAs(again, judge.account.address), 0n);
+    assert.equal((await balanceOf(judge.account.address)) - before, usd(80));
+  });
+
+  void it('only the program agency can enroll into a program', async function () {
+    const { encryptedValues, inputProof } = await fhevm.client.encryptValues({
+      values: [
+        { type: 'euint64', value: usd(10) },
+        { type: 'euint128', value: idHash('NID-intruder') },
+      ],
+      contractAddress: lefthand.address,
+      userAddress: agencyB.account.address,
+    });
+    await assert.rejects(
+      lefthand.write.enroll(
+        [programA, people[0].account.address, encryptedValues[0] as unknown as Hex, encryptedValues[1] as unknown as Hex, inputProof],
+        { account: agencyB.account },
+      ),
+    );
+  });
+
+  void it('refuses continuation calls that are out of range or for settled households', async function () {
+    await assert.rejects(lefthand.write.continueCheck([0n, 1]));
+    await assert.rejects(lefthand.write.continueCheck([(await lefthand.read.householdCount()) + 5n, 1]));
+  });
+
+  void it('stops enrollment once the coordinator closes the round', async function () {
+    await waitFor(await lefthand.write.createRound(['Closed round']));
+    const closed = (await lefthand.read.roundCount()) - 1n;
+    await waitFor(
+      await lefthand.write.createProgram(['A: closing', token.address, closed, CAP, auditor.account.address], {
+        account: agencyA.account,
+      }),
+    );
+    const program = (await lefthand.read.programCount()) - 1n;
+    await waitFor(await lefthand.write.closeRound([closed]));
+    await assert.rejects(enroll(agencyA, program, people[0].account.address, usd(10), 'NID-late'));
+    await assert.rejects(
+      lefthand.write.createProgram(['A: too late', token.address, closed, CAP, auditor.account.address], {
+        account: agencyA.account,
+      }),
+    );
   });
 });
