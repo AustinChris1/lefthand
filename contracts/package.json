@@ -31,7 +31,8 @@
     "prettier:write": "prettier --write \"**/*.{js,json,md,ts,yml}\"",
     "test": "hardhat test",
     "test:coverage": "hardhat test --coverage",
-    "deploy:bscTestnet": "hardhat ignition deploy --network bscTestnet ignition/modules/Lefthand.ts",
+    "deploy:bscTestnet": "hardhat ignition deploy --network bscTestnet ignition/modules/Lefthand.ts && node scripts/export-deployment.ts 97",
+    "export:bscTestnet": "node scripts/export-deployment.ts 97",
     "verify:bscTestnet": "hardhat verify --network bscTestnet"
   },
   "dependencies": {

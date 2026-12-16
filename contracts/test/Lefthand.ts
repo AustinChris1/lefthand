@@ -136,6 +136,16 @@ void describe('Lefthand', async function () {
     );
   });
 
+  void it('gates self-serve agencies behind the coordinator switch', async function () {
+    const walkIn = people[people.length - 1];
+    await assert.rejects(lefthand.write.joinAsAgency(['walk-in'], { account: walkIn.account }));
+    await assert.rejects(lefthand.write.setSelfServeAgencies([true], { account: walkIn.account }));
+    await waitFor(await lefthand.write.setSelfServeAgencies([true], { account: coordinator.account }));
+    await waitFor(await lefthand.write.joinAsAgency(['walk-in'], { account: walkIn.account }));
+    assert.equal(await lefthand.read.isAgency([walkIn.account.address]), true);
+    await waitFor(await lefthand.write.setSelfServeAgencies([false], { account: coordinator.account }));
+  });
+
   void it('funds programs with encrypted amounts visible only to agency and auditor', async function () {
     const [funded] = await lefthand.read.getProgramTotals([programA]);
     for (const user of [agencyA, auditor]) {

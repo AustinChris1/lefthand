@@ -69,6 +69,7 @@ contract Lefthand is ZamaMultiChainConfig, ReentrancyGuard {
     address public coordinator;
     mapping(address agency => string name) public agencyName;
     mapping(address agency => bool registered) public isAgency;
+    bool public selfServeAgencies;
 
     Round[] private _rounds;
     Program[] private _programs;
@@ -80,6 +81,7 @@ contract Lefthand is ZamaMultiChainConfig, ReentrancyGuard {
     mapping(uint256 programId => Report report) private _verifiedReports;
 
     event AgencyRegistered(address indexed agency, string name);
+    event SelfServeAgenciesSet(bool enabled);
     event RoundCreated(uint256 indexed roundId, string name);
     event RoundClosed(uint256 indexed roundId);
     event ProgramCreated(
@@ -110,6 +112,7 @@ contract Lefthand is ZamaMultiChainConfig, ReentrancyGuard {
     error InvalidCheckCount(uint32 requested);
     error ReportCohortTooSmall(uint32 newlySettled, uint32 required);
     error NoPendingReport();
+    error SelfServeDisabled();
 
     modifier onlyCoordinator() {
         require(msg.sender == coordinator, NotCoordinator());
@@ -127,6 +130,19 @@ contract Lefthand is ZamaMultiChainConfig, ReentrancyGuard {
         isAgency[agency] = true;
         agencyName[agency] = name;
         emit AgencyRegistered(agency, name);
+    }
+
+    /// @notice Testnet demo switch so judges can act as an agency; keep it off on mainnet.
+    function setSelfServeAgencies(bool enabled) external onlyCoordinator {
+        selfServeAgencies = enabled;
+        emit SelfServeAgenciesSet(enabled);
+    }
+
+    function joinAsAgency(string calldata name) external {
+        require(selfServeAgencies, SelfServeDisabled());
+        isAgency[msg.sender] = true;
+        agencyName[msg.sender] = name;
+        emit AgencyRegistered(msg.sender, name);
     }
 
     /// @notice Creates a deduplication round, e.g. "Mindanao earthquake, multipurpose cash, January 2027".
