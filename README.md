@@ -6,6 +6,23 @@ Confidential, verifiable humanitarian aid on BNB Chain using Zama FHE. Agencies 
 
 **Live app:** https://lefthand-delta.vercel.app · **Network:** BNB Smart Chain testnet (97) · **Track:** Zama
 
+## Deployed (BSC testnet)
+
+| Contract | Address |
+| --- | --- |
+| Lefthand | [`0xdC4512EcC16D0EF5C6FF99D022f940759cF385f7`](https://testnet.bscscan.com/address/0xdC4512EcC16D0EF5C6FF99D022f940759cF385f7) |
+| LefthandTestDollar (ltUSD, ERC-7984) | [`0x322D12a30Bd7D665cfe90227203Cd07eBEc13812`](https://testnet.bscscan.com/address/0x322D12a30Bd7D665cfe90227203Cd07eBEc13812) |
+
+Live end-to-end run on testnet with real FHE through the Zama relayer:
+
+- Encrypted enrollment with on-chain dedup: [enroll](https://testnet.bscscan.com/tx/0xe82ccc28ac4db651fd11b6b00dc2a9f42f1a65c679e62f9ed64a83873f7de0b4)
+- Cross-agency duplicate (same ID, different spacing and case) refused with a sealed zero: [enroll](https://testnet.bscscan.com/tx/0xc42163a2788638667b3c9c13caf1264696660b079a8167370041b954c9b14d50)
+- Agency A decrypts its own payouts `[120, 90, 150, 0 (over cap), 60]` and is denied on another agency's household
+- Recipients decrypt only their own payouts
+- KMS-verified totals recorded on-chain: [publish](https://testnet.bscscan.com/tx/0x289da78267f1fc4604c534ab5bdf4b80b4cdff774486172c7978ef068be7c73d), [verify](https://testnet.bscscan.com/tx/0x03b733c3af4c20c55633994db6d16b7f3ab25b62f94ab3f50acfd8531addb339): funded 1000, disbursed 470, paid 5, over cap 1, 6 households
+
+`contracts/scripts/seed-demo.ts` reproduces the run on a fresh deployment.
+
 ## The mark
 
 Two cupped hands hold the gift: the right hand is drawn solid and gives in full, the left is drawn as an outline that never sees, and the gift sits sealed between them.
