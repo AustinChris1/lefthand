@@ -30,7 +30,7 @@
   --line: #d3d0c7;
   --ok: #1d7a52;
   --warn: #9a5b00;
-  /* Palette A, teal and gold (default) */
+  /* Teal and gold */
   --accent: #0b7a6b;
   --accent-deep: #085c51;
   --accent-2: #b07a0c;
@@ -45,19 +45,6 @@
   --on-accent: #0b1210;
 }
 
-[data-palette='indigo'] {
-  --accent: #4f46e5;
-  --accent-deep: #3b33c4;
-  --accent-2: #0e8f63;
-  --on-accent: #ffffff;
-}
-
-[data-palette='indigo'].dark {
-  --accent: #8b85ff;
-  --accent-deep: #6d66f0;
-  --accent-2: #3dd6a0;
-  --on-accent: #0b1210;
-}
 
 .dark {
   --ground: #121614;
