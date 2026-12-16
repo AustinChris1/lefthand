@@ -1,8 +1,8 @@
-import { motion } from 'framer-motion'
 import { Droplets, Eye, HandCoins, KeyRound, Lock, Send } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import type { Hex } from 'viem'
 import { Gate, Loader } from '../../components/app'
+import { Receipt } from '../../components/Receipt'
 import { Button, Card, Chip, Field, Rise, Sealed, TxLine, inputCls, useTx } from '../../components/ui'
 import { tokenAbi } from '../../lib/abi'
 import { lefthandAddress, tokenAddress } from '../../lib/config'
@@ -82,7 +82,7 @@ export default function Donor() {
             <Field label="Amount"><input className={inputCls} inputMode="decimal" value={faucetAmt} onChange={(e) => setFaucetAmt(e.target.value)} /></Field>
             <Button className="mt-4 w-full" busy={faucet.busy} icon={<Droplets className="size-4" />}
               onClick={() => faucet.run(() => send(wallet!, 'token', 'faucet', [toUnits(faucetAmt)]))}>Mint ltUSD</Button>
-            <TxLine state={faucet.state} />
+            <TxLine state={faucet.state} done="Test dollars minted. Your balance is sealed." />
           </Card>
         </Rise>
         <Rise delay={0.1}>
@@ -95,7 +95,7 @@ export default function Donor() {
               onClick={() => approve.run(() => send(wallet!, 'token', 'setOperator', [lefthandAddress, Math.floor(Date.now() / 1000) + 30 * 86400]))}>
               {operator ? 'Renew' : 'Set operator'}
             </Button>
-            <TxLine state={approve.state} />
+            <TxLine state={approve.state} done="Lefthand can move your sealed gifts for 30 days" />
           </Card>
         </Rise>
         <Rise delay={0.15}>
@@ -111,23 +111,18 @@ export default function Donor() {
                 <Field label="Amount, sealed" icon={<Lock className="size-3" />}><input className={inputCls} inputMode="decimal" value={amount} onChange={(e) => setAmount(e.target.value)} /></Field>
                 <Button variant="accent" busy={fund.busy} disabled={!data.programs.length || !operator} icon={<Send className="size-4" />}
                   onClick={() => fund.run(async (note) => {
-                    note('Encrypting in your browser')
+                    note('Encrypting the amount in this browser')
                     const enc = await encrypt(lefthandAddress!, account!, [{ type: 'euint64', value: toUnits(amount) }])
-                    note('Sending sealed amount')
+                    note('Sending the sealed amount. Confirm in your wallet')
                     return send(wallet!, 'lefthand', 'fund', [BigInt(programId), enc.handles[0], enc.inputProof])
                   })}>Send sealed gift</Button>
               </div>
             )}
-            <TxLine state={fund.state} />
+            <TxLine state={fund.state} done="Sealed gift sent" />
           </Card>
         </Rise>
       </div>
-      {fund.state.status === 'done' && (
-        <motion.div initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} className="mt-6 flex items-center justify-center gap-3 rounded-3xl border border-line p-6">
-          <Lock className="size-5 text-accent" />
-          <span className="font-display text-lg font-bold">Given. Your amount stays sealed in the pool.</span>
-        </motion.div>
-      )}
+      {fund.state.status === 'done' && <Receipt action="fund" className="mt-6" />}
     </Gate>
   )
 }

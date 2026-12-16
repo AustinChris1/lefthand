@@ -1,21 +1,14 @@
 import { motion, useReducedMotion } from 'framer-motion'
 import { Fingerprint, Lock, ShieldCheck } from 'lucide-react'
-import { type Hex, parseEventLogs } from 'viem'
-import { lefthandAbi } from '../lib/abi'
+import type { Hex } from 'viem'
+import { type DedupResult, dedupFromLogs } from '../lib/dedup'
 import { publicClient } from '../lib/wallet'
 
-export type DedupResult = { householdId: bigint; checked: number; total: number; settled: boolean }
+export type { DedupResult }
 
-/** Reads what an enroll transaction actually did from its own events. */
 export async function readDedup(hash: Hex): Promise<DedupResult | undefined> {
   const r = await publicClient.getTransactionReceipt({ hash })
-  const logs = parseEventLogs({ abi: lefthandAbi, logs: r.logs })
-  const enrolled = logs.find((l) => l.eventName === 'Enrolled') as { args: { householdId: bigint; roundIndex: number } } | undefined
-  if (!enrolled) return undefined
-  const prog = logs.find((l) => l.eventName === 'DedupProgress') as { args: { checked: number; total: number } } | undefined
-  const settled = logs.some((l) => l.eventName === 'Settled')
-  const total = enrolled.args.roundIndex
-  return { householdId: enrolled.args.householdId, checked: prog ? prog.args.checked : total, total, settled }
+  return dedupFromLogs(r.logs)
 }
 
 /** Each cell is one encrypted equality test against an earlier sealed ID in the round. */
@@ -49,7 +42,7 @@ export function DedupViz({ r }: { r: DedupResult }) {
         {r.settled ? (
           <>
             <ShieldCheck className="size-4 text-accent" />
-            <span>Settled. Duplicate or not, payout or zero: sealed. Reveal it below.</span>
+            <span>Settled. Duplicate or not, payout or zero: all sealed.</span>
           </>
         ) : (
           <span className="text-accent-2">Checked {r.checked}/{r.total}. Continue the check on the household row.</span>

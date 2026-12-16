@@ -1,79 +1,9 @@
-import { BadgeCheck, Ban, CircleDollarSign, FileLock2, Fingerprint, Gauge, Landmark, Layers, Megaphone, ShieldCheck, Users, Wallet } from 'lucide-react'
+import { FileLock2, Fingerprint, Landmark, Layers, Users } from 'lucide-react'
 import { ActivityFeed } from '../../components/ActivityFeed'
-import { Gate, HouseholdRow, Loader, ProgramHeader, TotalsInspect } from '../../components/app'
-import { Button, Card, Chip, CountUp, Empty, Rise, SectionTitle, TxLine, useTx } from '../../components/ui'
-import { publicDecrypt } from '../../lib/fhe'
-import { type Program, type ProgramReports, send, useProtocol } from '../../lib/protocol'
-import { useWallet } from '../../lib/wallet'
-
-const MIN_COHORT = 5
-
-function ReportBlock({ p, r }: { p: Program; r: ProgramReports }) {
-  const { wallet, account } = useWallet()
-  const tx = useTx()
-  const newly = p.settled - p.settledAtLastReport
-  const canPublish = newly >= MIN_COHORT && r.pending.length === 0
-  const v = r.verified
-  const stats = v
-    ? [
-        { k: 'Funded', icon: CircleDollarSign, n: Number(v.funded) / 1e6, money: true },
-        { k: 'Disbursed', icon: Wallet, n: Number(v.disbursed) / 1e6, money: true },
-        { k: 'Paid', icon: Users, n: Number(v.householdsPaid) },
-        { k: 'Duplicates', icon: Fingerprint, n: Number(v.duplicatesBlocked) },
-        { k: 'Over cap', icon: Gauge, n: Number(v.overCapRejected) },
-        { k: 'Underfunded', icon: Ban, n: Number(v.underfundedRejected) },
-      ]
-    : []
-  return (
-    <div className="mt-4">
-      {v ? (
-        <>
-          <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-6">
-            {stats.map((s) => (
-              <div key={s.k} className="rounded-2xl bg-ground/70 p-3">
-                <div className="flex items-center gap-1.5 text-xs text-muted"><s.icon className="size-3.5" />{s.k}</div>
-                <div className="mt-1 font-display text-2xl font-bold">
-                  <CountUp value={s.n} format={(n) => (s.money ? n.toLocaleString(undefined, { maximumFractionDigits: 0 }) : Math.round(n).toString())} />
-                </div>
-              </div>
-            ))}
-          </div>
-          <div className="mt-2 flex flex-wrap items-center gap-2">
-            <Chip tone="ok" icon={<BadgeCheck className="size-3" />}>KMS-verified on-chain</Chip>
-            <Chip>{v.settledHouseholds} households</Chip>
-            <Chip>{new Date(Number(v.verifiedAt) * 1000).toLocaleString()}</Chip>
-          </div>
-        </>
-      ) : (
-        <div className="flex items-center gap-2 rounded-2xl bg-ground/70 p-3 text-sm text-muted">
-          <FileLock2 className="size-4" /> Totals sealed until {MIN_COHORT} households settle
-          <span className="ml-auto cipher">{Math.min(newly, MIN_COHORT)}/{MIN_COHORT}</span>
-        </div>
-      )}
-      <div className="mt-3 flex flex-wrap gap-2">
-        <TotalsInspect program={p} />
-        {canPublish && account && (
-          <Button variant="ghost" busy={tx.busy} icon={<Megaphone className="size-4" />}
-            onClick={() => tx.run(async (note) => { note('Opening totals for public decryption'); return send(wallet!, 'lefthand', 'publishReport', [p.id]) })}>
-            Publish report
-          </Button>
-        )}
-        {r.pending.length === 6 && account && (
-          <Button variant="accent" busy={tx.busy} icon={<ShieldCheck className="size-4" />}
-            onClick={() => tx.run(async (note) => {
-              note('Asking the KMS to decrypt')
-              const d = await publicDecrypt(r.pending)
-              note('Verifying signatures on-chain')
-              return send(wallet!, 'lefthand', 'verifyReport', [p.id, d.abiEncodedCleartexts, d.decryptionProof])
-            })}>
-            Verify &amp; record totals
-          </Button>
-        )}
-      </div>
-      <TxLine state={tx.state} />
-    </div>
-  )
-}
+import { Gate, HouseholdRow, Loader, ProgramHeader } from '../../components/app'
+import { ReportBlock } from '../../components/ReportBlock'
+import { Card, Chip, CountUp, Empty, Rise, SectionTitle } from '../../components/ui'
+import { useProtocol } from '../../lib/protocol'
 
 export default function Ledger() {
   const { data, error } = useProtocol()

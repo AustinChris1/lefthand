@@ -60,11 +60,11 @@ function Hero() {
           <span className="block text-muted">The left never knows.</span>
         </motion.h1>
         <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.3 }} className="mt-6 max-w-lg text-lg text-muted">
-          Humanitarian aid with sealed entitlements, blind cross-agency dedup and totals anyone can verify.
+          Stop duplicate aid without exposing anyone's beneficiary list. Totals anyone can verify.
         </motion.p>
         <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.45 }} className="mt-8 flex flex-wrap gap-3">
           <Link to="/app" className="group inline-flex min-h-12 items-center gap-2 rounded-full bg-ink px-6 font-semibold text-ground transition active:scale-[0.97]">
-            Open app <ArrowRight className="size-4 transition group-hover:translate-x-0.5" />
+            See it work <ArrowRight className="size-4 transition group-hover:translate-x-0.5" />
           </Link>
           <a href="#how" className="inline-flex min-h-12 items-center gap-2 rounded-full border border-line px-6 font-semibold transition hover:bg-panel">
             How it works
@@ -123,7 +123,7 @@ function LiveStrip() {
                 </div>
               ))}
             </div>
-            <Link to="/app" className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-accent hover:underline">
+            <Link to="/app/ledger" className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-accent hover:underline">
               Open the ledger <ArrowRight className="size-4" />
             </Link>
           </div>

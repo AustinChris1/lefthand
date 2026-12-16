@@ -2,6 +2,7 @@ import { Building2, CirclePlus, Crown, Fingerprint, Layers, Lock, ToggleLeft, To
 import { useEffect, useMemo, useState } from 'react'
 import { type Address, isAddress, zeroAddress } from 'viem'
 import { type DedupResult, DedupViz, readDedup } from '../../components/DedupViz'
+import { Receipt } from '../../components/Receipt'
 import { Gate, HouseholdRow, Loader, ProgramHeader, ProgramTotals } from '../../components/app'
 import { Button, Card, Empty, Field, Rise, SectionTitle, TxLine, inputCls, useTx } from '../../components/ui'
 import { lefthandAddress, tokenAddress } from '../../lib/config'
@@ -70,7 +71,8 @@ function CreateProgram({ data }: { data: Protocol }) {
         onClick={() => tx.run(() => send(wallet!, 'lefthand', 'createProgram', [name, tokenAddress, BigInt(roundId), toUnits(cap), auditor ? auditor : zeroAddress]))}>
         Create program
       </Button>
-      <TxLine state={tx.state} />
+      <TxLine state={tx.state} done="Program created" />
+      {tx.state.status === 'done' && <Receipt action="createProgram" />}
     </Card>
   )
 }
@@ -101,12 +103,12 @@ function Enroll({ program }: { program: Program }) {
       {preview && <p className="cipher mt-2 text-xs text-muted">id hash {preview} · encrypted before it leaves</p>}
       <Button className="mt-4" variant="accent" busy={tx.busy} disabled={!isAddress(recipient) || !identity.trim() || !amount}
         onClick={() => tx.run(async (note) => {
-          note('Encrypting entitlement and ID')
+          note('Encrypting entitlement and ID in this browser')
           const enc = await encrypt(lefthandAddress!, account!, [
             { type: 'euint64', value: toUnits(amount) },
             { type: 'euint128', value: idHash(identity) },
           ])
-          note('Enrolling and checking for duplicates')
+          note('Enrolling. The contract compares the sealed ID with every earlier one')
           setDedup(undefined)
           const h = await send(wallet!, 'lefthand', 'enroll', [program.id, recipient as Address, enc.handles[0], enc.handles[1], enc.inputProof])
           setIdentity('')
@@ -115,8 +117,9 @@ function Enroll({ program }: { program: Program }) {
         })}>
         Enroll
       </Button>
-      <TxLine state={tx.state} />
+      <TxLine state={tx.state} done="Enrolled and settled. Open the payout with the recipient wallet." />
       {dedup && <DedupViz r={dedup} />}
+      {tx.state.status === 'done' && <Receipt action="enroll" />}
     </div>
   )
 }
@@ -131,7 +134,7 @@ function Join({ selfServe }: { selfServe: boolean }) {
       <SectionTitle icon={<Building2 className="size-4" />} title="Join as an agency" hint="Testnet demo access" />
       <Field label="Agency name"><input className={inputCls} placeholder="Relief org" value={name} onChange={(e) => setName(e.target.value)} /></Field>
       <Button className="mt-4 w-full" busy={tx.busy} disabled={!name} onClick={() => tx.run(() => send(wallet!, 'lefthand', 'joinAsAgency', [name]))}>Join</Button>
-      <TxLine state={tx.state} />
+      <TxLine state={tx.state} done="You are an agency" />
     </Card>
   )
 }

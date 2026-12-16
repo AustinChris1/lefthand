@@ -199,6 +199,9 @@ export function HouseholdRow({ h, fields, program }: { h: Household; fields: ('e
         {fields.length > 0 && <Button variant="ghost" busy={busy} icon={<Eye className="size-4" />} onClick={reveal} aria-label="Reveal">Reveal</Button>}
       </div>
       {err && <span className="w-full text-sm text-warn">{err}</span>}
+      {Object.keys(vals).length > 0 && (
+        <span className="flex w-full items-center gap-1.5 text-xs text-muted"><Eye className="size-3 text-accent" />Opened for this wallet only. Still sealed on-chain.</span>
+      )}
       <AnimatePresence>
         {inspect && (
           <Inspector

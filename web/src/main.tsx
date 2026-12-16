@@ -7,6 +7,7 @@ import Landing from './pages/Landing'
 import { MarkPulse } from './components/Mark'
 
 const AppShell = lazy(() => import('./pages/app/AppShell'))
+const Tour = lazy(() => import('./pages/app/Tour'))
 const Ledger = lazy(() => import('./pages/app/Ledger'))
 const Donor = lazy(() => import('./pages/app/Donor'))
 const Agency = lazy(() => import('./pages/app/Agency'))
@@ -27,7 +28,8 @@ createRoot(document.getElementById('root')!).render(
           <Routes>
             <Route path="/" element={<Landing />} />
             <Route path="/app" element={<AppShell />}>
-              <Route index element={<Ledger />} />
+              <Route index element={<Tour />} />
+              <Route path="ledger" element={<Ledger />} />
               <Route path="donor" element={<Donor />} />
               <Route path="agency" element={<Agency />} />
               <Route path="auditor" element={<Auditor />} />

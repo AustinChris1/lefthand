@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion'
-import { Building2, HandCoins, HeartHandshake, Landmark, LogOut, ScanEye, TriangleAlert, Wallet } from 'lucide-react'
+import { Building2, Compass, HandCoins, HeartHandshake, Landmark, LogOut, ScanEye, TriangleAlert, Wallet } from 'lucide-react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
 import { GasDrip } from '../../components/GasDrip'
 import { Logo } from '../../components/Mark'
@@ -9,7 +9,8 @@ import { addrUrl, short } from '../../lib/format'
 import { useWallet } from '../../lib/wallet'
 
 const tabs = [
-  { to: '/app', label: 'Ledger', icon: Landmark, end: true },
+  { to: '/app', label: 'Tour', icon: Compass, end: true },
+  { to: '/app/ledger', label: 'Ledger', icon: Landmark },
   { to: '/app/donor', label: 'Donor', icon: HandCoins },
   { to: '/app/agency', label: 'Agency', icon: Building2 },
   { to: '/app/auditor', label: 'Auditor', icon: ScanEye },

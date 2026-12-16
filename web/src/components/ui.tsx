@@ -166,7 +166,7 @@ export function useTx() {
   return { state, run, busy: state.status === 'pending', reset: () => setState({ status: 'idle' }) }
 }
 
-export function TxLine({ state }: { state: TxState }) {
+export function TxLine({ state, done = 'Done' }: { state: TxState; done?: string }) {
   if (state.status === 'idle') return null
   return (
     <motion.div initial={{ opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }} className="mt-3 flex min-h-6 items-center gap-2 text-sm">
@@ -178,8 +178,8 @@ export function TxLine({ state }: { state: TxState }) {
       )}
       {state.status === 'done' && (
         <>
-          <Check className="size-4 text-ok" />
-          <span>Done</span>
+          <Check className="size-4 shrink-0 text-ok" />
+          <span>{done}</span>
           {state.hash && (
             <a className="inline-flex items-center gap-1 text-muted underline-offset-2 hover:underline" href={txUrl(state.hash)} target="_blank" rel="noreferrer">
               tx <ExternalLink className="size-3" />
