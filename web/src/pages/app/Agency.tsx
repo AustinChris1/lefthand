@@ -1,6 +1,7 @@
 import { Building2, CirclePlus, Crown, Fingerprint, Layers, Lock, ToggleLeft, ToggleRight, UserPlus, Users } from 'lucide-react'
 import { useEffect, useMemo, useState } from 'react'
 import { type Address, isAddress, zeroAddress } from 'viem'
+import { type DedupResult, DedupViz, readDedup } from '../../components/DedupViz'
 import { Gate, HouseholdRow, Loader, ProgramHeader, ProgramTotals } from '../../components/app'
 import { Button, Card, Empty, Field, Rise, SectionTitle, TxLine, inputCls, useTx } from '../../components/ui'
 import { lefthandAddress, tokenAddress } from '../../lib/config'
@@ -80,6 +81,7 @@ function Enroll({ program }: { program: Program }) {
   const [amount, setAmount] = useState('120')
   const [identity, setIdentity] = useState('')
   const tx = useTx()
+  const [dedup, setDedup] = useState<DedupResult>()
   const preview = useMemo(() => (identity.trim() ? `0x${idHash(identity).toString(16).padStart(32, '0').slice(0, 10)}…` : ''), [identity])
   return (
     <div className="mt-5 rounded-2xl border border-line p-4">
@@ -105,13 +107,16 @@ function Enroll({ program }: { program: Program }) {
             { type: 'euint128', value: idHash(identity) },
           ])
           note('Enrolling and checking for duplicates')
+          setDedup(undefined)
           const h = await send(wallet!, 'lefthand', 'enroll', [program.id, recipient as Address, enc.handles[0], enc.handles[1], enc.inputProof])
           setIdentity('')
+          setDedup(await readDedup(h))
           return h
         })}>
         Enroll
       </Button>
       <TxLine state={tx.state} />
+      {dedup && <DedupViz r={dedup} />}
     </div>
   )
 }

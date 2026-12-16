@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion'
 import { Building2, HandCoins, HeartHandshake, Landmark, LogOut, ScanEye, TriangleAlert, Wallet } from 'lucide-react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
+import { GasDrip } from '../../components/GasDrip'
 import { Logo } from '../../components/Mark'
 import { Button, ThemeToggle, cx } from '../../components/ui'
 import { isDeployed, lefthandAddress } from '../../lib/config'
@@ -68,6 +69,7 @@ export default function AppShell() {
           </nav>
           <div className="ml-auto flex items-center gap-2">
             <ThemeToggle />
+            <GasDrip />
             <WalletButton />
           </div>
         </div>

@@ -6,8 +6,11 @@ import {
 } from 'lucide-react'
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
+import { ActivityFeed } from '../components/ActivityFeed'
 import { Logo, Mark } from '../components/Mark'
-import { Rise, ThemeToggle, cx } from '../components/ui'
+import { CountUp, Rise, ThemeToggle, cx } from '../components/ui'
+import { isDeployed } from '../lib/config'
+import { useProtocol } from '../lib/protocol'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -86,6 +89,50 @@ const problems = [
   { icon: Copy, t: 'Lists stay siloed', d: 'Agencies cannot share, so households double-enroll.' },
   { icon: EyeOff, t: 'Donors fly blind', d: 'Totals arrive as PDFs, not proofs.' },
 ]
+
+function LiveStrip() {
+  const { data } = useProtocol()
+  if (!isDeployed) return null
+  const settled = data?.programs.reduce((a, p) => a + p.settled, 0) ?? 0
+  const ids = data?.rounds.reduce((a, r) => a + Number(r.identifiers), 0) ?? 0
+  const disbursed = data ? Object.values(data.reports).reduce((a, r) => a + Number(r.verified?.disbursed ?? 0n), 0) / 1e6 : 0
+  const stats = [
+    { icon: Building2, k: 'agencies', n: data ? new Set(data.programs.map((p) => p.agency.toLowerCase())).size : 0 },
+    { icon: Fingerprint, k: 'sealed IDs', n: ids },
+    { icon: ShieldCheck, k: 'households settled', n: settled },
+    { icon: BadgeCheck, k: 'ltUSD proven disbursed', n: disbursed },
+  ]
+  return (
+    <section className="mx-auto max-w-6xl px-4 sm:px-6">
+      <Rise>
+        <div className="grid gap-4 rounded-[2rem] border border-line p-5 lg:grid-cols-[1fr_380px] lg:p-6">
+          <div>
+            <div className="flex items-center gap-2 text-sm font-semibold">
+              <span className="relative flex size-2.5">
+                <span className="absolute inline-flex size-full animate-ping rounded-full bg-accent opacity-60" />
+                <span className="relative inline-flex size-2.5 rounded-full bg-accent" />
+              </span>
+              Live on BSC testnet
+            </div>
+            <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
+              {stats.map((x) => (
+                <div key={x.k} className="rounded-2xl bg-panel p-4">
+                  <x.icon className="size-5 text-accent-2" />
+                  <div className="mt-2 font-display text-3xl font-bold"><CountUp value={x.n} format={(n) => Math.round(n).toLocaleString()} /></div>
+                  <div className="text-xs text-muted">{x.k}</div>
+                </div>
+              ))}
+            </div>
+            <Link to="/app" className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-accent hover:underline">
+              Open the ledger <ArrowRight className="size-4" />
+            </Link>
+          </div>
+          <ActivityFeed names={data?.agencyNames ?? {}} limit={5} className="border-0 bg-panel" />
+        </div>
+      </Rise>
+    </section>
+  )
+}
 
 function Problems() {
   return (
@@ -311,6 +358,7 @@ export default function Landing() {
         </div>
       </header>
       <Hero />
+      <LiveStrip />
       <Problems />
       <HowItWorks />
       <DedupDemo />
