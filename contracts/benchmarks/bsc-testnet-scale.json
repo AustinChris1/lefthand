@@ -1,0 +1,552 @@
+{
+  "network": "bsc-testnet",
+  "lefthand": "0xdC4512EcC16D0EF5C6FF99D022f940759cF385f7",
+  "maxChecksPerTx": 48,
+  "measuredAt": "2026-12-16T18:15:58.074Z",
+  "roundId": 1,
+  "programId": 3,
+  "enrolls": [
+    {
+      "roundIndex": 0,
+      "checks": 0,
+      "settled": true,
+      "gasUsed": 1706507,
+      "encryptMs": 20342,
+      "tx": "0x37a0b3b0e0a5e802e6b2a29a3a330747293659c7c713f170b5c7aec7f61a1dca"
+    },
+    {
+      "roundIndex": 1,
+      "checks": 1,
+      "settled": true,
+      "gasUsed": 1752678,
+      "encryptMs": 22836,
+      "tx": "0x91e04158ab642a7d07fbaa4186367988e73cc03e644d6031e7d9e97f315796fc"
+    },
+    {
+      "roundIndex": 2,
+      "checks": 2,
+      "settled": true,
+      "gasUsed": 1792184,
+      "encryptMs": 19495,
+      "tx": "0x8fc9accee6691165dfc875403b4332dedfd01b46529365e90d38ee888dcd8389"
+    },
+    {
+      "roundIndex": 3,
+      "checks": 3,
+      "settled": true,
+      "gasUsed": 1831715,
+      "encryptMs": 11978,
+      "tx": "0x1782bf601f9ae48b7080a06018782271da81ee72f1f367daa975923206e90308"
+    },
+    {
+      "roundIndex": 4,
+      "checks": 4,
+      "settled": true,
+      "gasUsed": 1871233,
+      "encryptMs": 11770,
+      "tx": "0x8fc41002f3f4b77f271dc442b00e4bd18dfeaf6c32ac9f231c1e12d8be85a8c7"
+    },
+    {
+      "roundIndex": 5,
+      "checks": 5,
+      "settled": true,
+      "gasUsed": 1910764,
+      "encryptMs": 14225,
+      "tx": "0xab072f4837a0899036492003649521d49c2af8d480d95d41eeb381a837ed0375"
+    },
+    {
+      "roundIndex": 6,
+      "checks": 6,
+      "settled": true,
+      "gasUsed": 1950294,
+      "encryptMs": 11099,
+      "tx": "0x9d58b9fe222c5f78b253850c50091d5d9e0bb0c830c7e452f22e01205c2ddef4"
+    },
+    {
+      "roundIndex": 7,
+      "checks": 7,
+      "settled": true,
+      "gasUsed": 1989781,
+      "encryptMs": 11057,
+      "tx": "0x2df73ad1d9c9c1bbe0f5457063f62602be6accf734124b459b7a4fd5f68d6680"
+    },
+    {
+      "roundIndex": 8,
+      "checks": 8,
+      "settled": true,
+      "gasUsed": 2029311,
+      "encryptMs": 12113,
+      "tx": "0xee654a1c2d0a92c69b304bafad38c1e253eda8ba4cbcbccdf3bb9971a368680e"
+    },
+    {
+      "roundIndex": 9,
+      "checks": 9,
+      "settled": true,
+      "gasUsed": 2068782,
+      "encryptMs": 10953,
+      "tx": "0x37a1605b04068701537aa0aa02fdfea157bac54e77c6059f7ad78c11c8c94b05"
+    },
+    {
+      "roundIndex": 10,
+      "checks": 10,
+      "settled": true,
+      "gasUsed": 2108348,
+      "encryptMs": 11201,
+      "tx": "0x0ed44719a042f71baa8e9d91c596aeb2840c78e652232fef4a0f166fd90a1070"
+    },
+    {
+      "roundIndex": 11,
+      "checks": 11,
+      "settled": true,
+      "gasUsed": 2147867,
+      "encryptMs": 12166,
+      "tx": "0x2ada352414af63b620533d1fb436cc0e7305e5c156935782d4bdc3a2910ce906"
+    },
+    {
+      "roundIndex": 12,
+      "checks": 12,
+      "settled": true,
+      "gasUsed": 2187374,
+      "encryptMs": 11201,
+      "tx": "0xeacab87386381485aff9083d501feb6b3b9914c8c0bf32b5da1cfc902327e09f"
+    },
+    {
+      "roundIndex": 13,
+      "checks": 13,
+      "settled": true,
+      "gasUsed": 2226880,
+      "encryptMs": 11230,
+      "tx": "0x225ae316f8480b8e00398ff25190c450036c3244968560263281934d1a2a2403"
+    },
+    {
+      "roundIndex": 14,
+      "checks": 14,
+      "settled": true,
+      "gasUsed": 2266399,
+      "encryptMs": 11076,
+      "tx": "0x59f08e80581231bb4bd17c6d097d57427a430efe1389fe8bedf7d4065d79c4b8"
+    },
+    {
+      "roundIndex": 15,
+      "checks": 15,
+      "settled": true,
+      "gasUsed": 2305942,
+      "encryptMs": 11308,
+      "tx": "0xae4ab05c87243b48bd61a4c651e62317b5e073e84d257b4cfa3b3f8e0bb0f9d3"
+    },
+    {
+      "roundIndex": 16,
+      "checks": 16,
+      "settled": true,
+      "gasUsed": 2345448,
+      "encryptMs": 12713,
+      "tx": "0x9efe859b6a9e9f847d08332b9d042699b8d32c4a84aa4fc4c365447d1dc53360"
+    },
+    {
+      "roundIndex": 17,
+      "checks": 17,
+      "settled": true,
+      "gasUsed": 2384967,
+      "encryptMs": 14171,
+      "tx": "0xff7931f561a3364d85fd4b8227f35e4c0e6d58a550a9bc57d7593c2eab6a0108"
+    },
+    {
+      "roundIndex": 18,
+      "checks": 18,
+      "settled": true,
+      "gasUsed": 2424498,
+      "encryptMs": 11808,
+      "tx": "0x4f050b12e9e8937595b5a9cc7e40062aa76ef00128a01ce5b3cbe884ffa583d4"
+    },
+    {
+      "roundIndex": 19,
+      "checks": 19,
+      "settled": true,
+      "gasUsed": 2464017,
+      "encryptMs": 11984,
+      "tx": "0xa3732f9ba17ee75f40a0684cadb646d9f2760b68bcca2352157d72a95963bbfd"
+    },
+    {
+      "roundIndex": 20,
+      "checks": 20,
+      "settled": true,
+      "gasUsed": 2503535,
+      "encryptMs": 13193,
+      "tx": "0x359c6c1c4423540d33147c7e4a0376ae2dc5ae70c48bc4b6e644c0f7568560cb"
+    },
+    {
+      "roundIndex": 21,
+      "checks": 21,
+      "settled": true,
+      "gasUsed": 2543054,
+      "encryptMs": 11827,
+      "tx": "0x80d84308cf0a4f0446b09a4e4eb02c9e8da35bf6d32adf7a610e86718d15a4c6"
+    },
+    {
+      "roundIndex": 22,
+      "checks": 22,
+      "settled": true,
+      "gasUsed": 2582573,
+      "encryptMs": 15928,
+      "tx": "0x02f4075fb8c1605690e84cbbc4b0d6bf7996a047d1ae2be2363ea92138640b06"
+    },
+    {
+      "roundIndex": 23,
+      "checks": 23,
+      "settled": true,
+      "gasUsed": 2622092,
+      "encryptMs": 12294,
+      "tx": "0x85e244975fa9da039608eb633cbbabd9f4da9aef47f86c7d77890a57e6eaed31"
+    },
+    {
+      "roundIndex": 24,
+      "checks": 24,
+      "settled": true,
+      "gasUsed": 2661586,
+      "encryptMs": 12755,
+      "tx": "0x8e08a33d0dec4fdf8742c2d1c8e05eb1aafda450e554cc0e9e5e046d60ea04c1"
+    },
+    {
+      "roundIndex": 25,
+      "checks": 25,
+      "settled": true,
+      "gasUsed": 2701129,
+      "encryptMs": 11563,
+      "tx": "0x755daee5103850d5ec6f0401120fc602dc58f3e0a83bdf6de01bc6c950925013"
+    },
+    {
+      "roundIndex": 26,
+      "checks": 26,
+      "settled": true,
+      "gasUsed": 2740636,
+      "encryptMs": 11904,
+      "tx": "0x436793793bc5e1f4c9c573b232328224b24f517a8907fcab3b5e82ed9371863f"
+    },
+    {
+      "roundIndex": 27,
+      "checks": 27,
+      "settled": true,
+      "gasUsed": 2780155,
+      "encryptMs": 11484,
+      "tx": "0x3880620fbcb53058c99a2fb744d7c6ee98698ed8ec6f1a5ffd8cd0eb5ff59017"
+    },
+    {
+      "roundIndex": 28,
+      "checks": 28,
+      "settled": true,
+      "gasUsed": 2819686,
+      "encryptMs": 11606,
+      "tx": "0x13487d907afed4f366a46668ce8763a9d0d4e1c49817a075430f5561fa88a1a2"
+    },
+    {
+      "roundIndex": 29,
+      "checks": 29,
+      "settled": true,
+      "gasUsed": 2859193,
+      "encryptMs": 10869,
+      "tx": "0x44d57ef1055bf2a5708606e653c5117132e53f80c0be9b71871549fbc99242db"
+    },
+    {
+      "roundIndex": 30,
+      "checks": 30,
+      "settled": true,
+      "gasUsed": 2898712,
+      "encryptMs": 11533,
+      "tx": "0xb35e7df8fa1b34e4eb8bc72d824f51f652c63d8be2e5b50b83a62ea0124add68"
+    },
+    {
+      "roundIndex": 31,
+      "checks": 31,
+      "settled": true,
+      "gasUsed": 2938171,
+      "encryptMs": 13536,
+      "tx": "0x15e2888b86b892ffb0a0238fd86b26e3ada306f3d9d16025d976da0023f93d9f"
+    },
+    {
+      "roundIndex": 32,
+      "checks": 32,
+      "settled": true,
+      "gasUsed": 2977762,
+      "encryptMs": 11494,
+      "tx": "0xcecfbf5dbfbbaa77b0ff46fe20a50960732afca33ebc703332af156648ac4556"
+    },
+    {
+      "roundIndex": 33,
+      "checks": 33,
+      "settled": true,
+      "gasUsed": 3017257,
+      "encryptMs": 11918,
+      "tx": "0x7d13ebf22a03c5eb00ba89b2608c3165f4381bc34ba56795cfd135cca35c7ecb"
+    },
+    {
+      "roundIndex": 34,
+      "checks": 34,
+      "settled": true,
+      "gasUsed": 3056788,
+      "encryptMs": 11028,
+      "tx": "0x24a697a962e22d95fbe6e8b00ed7b6a67660d216afef85d3d64dbda0c2ba4c54"
+    },
+    {
+      "roundIndex": 35,
+      "checks": 35,
+      "settled": true,
+      "gasUsed": 3096283,
+      "encryptMs": 11974,
+      "tx": "0x06fdf3788dd9d82fc2edbd10a6e15fd4ee3d9d8015d9eab5cb3ba7b93437b5ec"
+    },
+    {
+      "roundIndex": 36,
+      "checks": 36,
+      "settled": true,
+      "gasUsed": 3135838,
+      "encryptMs": 11290,
+      "tx": "0x2315f0fd9e2e19c46049d116f74556abdb1ca21719be393b424588a908c859b6"
+    },
+    {
+      "roundIndex": 37,
+      "checks": 37,
+      "settled": true,
+      "gasUsed": 3175333,
+      "encryptMs": 12376,
+      "tx": "0x90d44c6590ec01f275a4def4415bd07b4355021b4ef10ca5ba03b0474e476b93"
+    },
+    {
+      "roundIndex": 38,
+      "checks": 38,
+      "settled": true,
+      "gasUsed": 3214876,
+      "encryptMs": 12853,
+      "tx": "0xbdf0b1a2531f6a6624061166d12e10d12cf51924605665b330319013a5e14f1c"
+    },
+    {
+      "roundIndex": 39,
+      "checks": 39,
+      "settled": true,
+      "gasUsed": 3254371,
+      "encryptMs": 11555,
+      "tx": "0x581145dbbca4955922c7d3d4f4cbedc9022ff6b9ea79f835b9f8fd70c788fdba"
+    },
+    {
+      "roundIndex": 40,
+      "checks": 40,
+      "settled": true,
+      "gasUsed": 3293914,
+      "encryptMs": 12501,
+      "tx": "0x5c0728e367fb53b60c64268a47b28e600f5576392eaa7748e0a64e987a44fa3a"
+    },
+    {
+      "roundIndex": 41,
+      "checks": 41,
+      "settled": true,
+      "gasUsed": 3333429,
+      "encryptMs": 11245,
+      "tx": "0xe2fc4a51ede31da810109a96ffb44e45dc6124de66d8f419545860c3844f9c6d"
+    },
+    {
+      "roundIndex": 42,
+      "checks": 42,
+      "settled": true,
+      "gasUsed": 3372952,
+      "encryptMs": 11934,
+      "tx": "0x176aaa383a453571d9adcb1fb94d777b7400b176ba686c0d152af4888084579c"
+    },
+    {
+      "roundIndex": 43,
+      "checks": 43,
+      "settled": true,
+      "gasUsed": 3412459,
+      "encryptMs": 11889,
+      "tx": "0x98ca5e2bbfde62b2e888edb6dadbcf9ad0712fa6219dd708142676027051c7b9"
+    },
+    {
+      "roundIndex": 44,
+      "checks": 44,
+      "settled": true,
+      "gasUsed": 3451966,
+      "encryptMs": 11825,
+      "tx": "0x513dc07d1a693e7f980658fe1f103f725f6adfc342fd18a019059859c7b3f679"
+    },
+    {
+      "roundIndex": 45,
+      "checks": 45,
+      "settled": true,
+      "gasUsed": 3491509,
+      "encryptMs": 10883,
+      "tx": "0x4ec39febcc4b71afcfbf721470525d822a5d6b6e5b36c030807880717f1db208"
+    },
+    {
+      "roundIndex": 46,
+      "checks": 46,
+      "settled": true,
+      "gasUsed": 3531028,
+      "encryptMs": 12839,
+      "tx": "0x296cea79be3488ae499f0059b09213abb1cab789b9e364dfc51e8b1a616c9e06"
+    },
+    {
+      "roundIndex": 47,
+      "checks": 47,
+      "settled": true,
+      "gasUsed": 3570536,
+      "encryptMs": 10908,
+      "tx": "0x0f005448c8b230381b73a3881d4fbd6818df4958a2c8b6adb4996d6637137af5"
+    },
+    {
+      "roundIndex": 48,
+      "checks": 48,
+      "settled": true,
+      "gasUsed": 3609909,
+      "encryptMs": 11685,
+      "tx": "0x72f39e8360ed75ae637ea88e200a0f364234b02ddd89edc6bfc3a15d4f4058c2"
+    },
+    {
+      "roundIndex": 49,
+      "checks": 48,
+      "settled": false,
+      "gasUsed": 2472650,
+      "encryptMs": 10790,
+      "tx": "0x93df7a67fd450a53fb8e22e6eb0c75d4bcad6becf63fbe9af408e26840265c2b",
+      "continuation": {
+        "gasUsed": 1307233,
+        "tx": "0x8263421044cad0402ba2f88b6d3522d2fa2c88dd37bf95d8a9678ed4c992f7b9"
+      }
+    },
+    {
+      "roundIndex": 50,
+      "checks": 48,
+      "settled": false,
+      "gasUsed": 2472626,
+      "encryptMs": 11668,
+      "tx": "0x9ca7037a4aba57833c2c73286d10bebf3a46497bde390d4d5f68a04ca4da4c5e",
+      "continuation": {
+        "gasUsed": 1347089,
+        "tx": "0xaf6600d83cc502626a3bfbcd5f5b49ab9cc37d22232f8a2e35a2d5f0e86d278a"
+      }
+    },
+    {
+      "roundIndex": 51,
+      "checks": 48,
+      "settled": false,
+      "gasUsed": 2472650,
+      "encryptMs": 11924,
+      "tx": "0xe7fd8ace746fae9abaa7fc3d7408edf4a6ef2fd92122b1d97b4fa5c4a706a211",
+      "continuation": {
+        "gasUsed": 1386946,
+        "tx": "0xac3d8eb95ab1c5f97720332b8c7579497ea3479f8be222436fd0e466653a4d14"
+      }
+    },
+    {
+      "roundIndex": 52,
+      "checks": 48,
+      "settled": false,
+      "gasUsed": 2472638,
+      "encryptMs": 13525,
+      "tx": "0x9c250ccef150490a8093ffaef65c8a8e99a870d50c5c3227997e849b3db89d76",
+      "continuation": {
+        "gasUsed": 1426802,
+        "tx": "0x1c2ff8636bc2aedbdb6b43280b0c9198650f47d5e35606e70c6cfcb98dfb9f30"
+      }
+    },
+    {
+      "roundIndex": 53,
+      "checks": 48,
+      "settled": false,
+      "gasUsed": 2472626,
+      "encryptMs": 11684,
+      "tx": "0x310096d2f44e2287bbdf73392ae5b7a97c238e1d79d4e0be60fb8716a6774940",
+      "continuation": {
+        "gasUsed": 1466658,
+        "tx": "0x20dc33a0989317af27ed7488ba63e733524b156410d12f1455d325d2803e9dc4"
+      }
+    },
+    {
+      "roundIndex": 54,
+      "checks": 48,
+      "settled": false,
+      "gasUsed": 2472650,
+      "encryptMs": 11479,
+      "tx": "0x5879758e4e55d12ef3d01c3d16548afac0fb2711899d2a66757a2a5c237b599e",
+      "continuation": {
+        "gasUsed": 1506515,
+        "tx": "0xcf9fe0961fd249f04fad82fd4fa34ea1dd331a6971e310edca4c67ecc6f7281d"
+      }
+    },
+    {
+      "roundIndex": 55,
+      "checks": 48,
+      "settled": false,
+      "gasUsed": 2472650,
+      "encryptMs": 12357,
+      "tx": "0x6cf44a2754238aa4d8da859697e4bebe06514472a257f3f4b505989b2fb22c52",
+      "continuation": {
+        "gasUsed": 1546351,
+        "tx": "0xe817ea0afbf37d835619d3febeb054c70f43b87354f49847ab8cea94d155e1a3"
+      }
+    },
+    {
+      "roundIndex": 56,
+      "checks": 48,
+      "settled": false,
+      "gasUsed": 2472638,
+      "encryptMs": 11648,
+      "tx": "0x7c7cde33fb123f1232980f601962fe48520c8602568db0e9a902481b0dee5484",
+      "continuation": {
+        "gasUsed": 1586208,
+        "tx": "0xb36597453866135ed96a9fc3a266ce16b3a885f40493a67472d80b109851b19e"
+      }
+    },
+    {
+      "roundIndex": 57,
+      "checks": 48,
+      "settled": false,
+      "gasUsed": 2472650,
+      "encryptMs": 11315,
+      "tx": "0xa171edd4816e13829a3727a7d64a0bb5ad9e1a21c9c93e0d11876226d5dc1442",
+      "continuation": {
+        "gasUsed": 1626064,
+        "tx": "0xef5fc8cece20d3ca94cf4bdf92eb20e0329e0d7ca53b02d484c0fbe56312cd13"
+      }
+    },
+    {
+      "roundIndex": 58,
+      "checks": 48,
+      "settled": false,
+      "gasUsed": 2472626,
+      "encryptMs": 11544,
+      "tx": "0x23127fff6fb0d232f14f1ca818eba3a6b8e5a3c6340f588fcc920b5a60c5cbe4",
+      "continuation": {
+        "gasUsed": 1665920,
+        "tx": "0x16d0740b7608e64a4c1e600c477497318f18b1cf87351d8e7f3517fce943a34e"
+      }
+    },
+    {
+      "roundIndex": 59,
+      "checks": 48,
+      "settled": false,
+      "gasUsed": 2472602,
+      "encryptMs": 11382,
+      "tx": "0xe599d9a4c433c93f24c035945047fad46eeaf65e90842ec052b3474984caf3bc",
+      "continuation": {
+        "gasUsed": 1705777,
+        "tx": "0x94cc14a62ab6bf490ee6248ada51b989864b815cf6577b083eec77b358ff506f"
+      }
+    }
+  ],
+  "other": {
+    "fund": {
+      "gasUsed": 844128,
+      "tx": "0x96b5c41f337009bd96648c9ec5a9707f515174a1b10c6ee6385a7f0c2bd0344f"
+    },
+    "joinAsAgency": {
+      "gasUsed": 71270,
+      "tx": "0x992f364470c4765d9f658705be185114f71940d9a88295e1d7d26c385544c51e"
+    },
+    "publishReport": {
+      "gasUsed": 445823,
+      "tx": "0x289da78267f1fc4604c534ab5bdf4b80b4cdff774486172c7978ef068be7c73d"
+    },
+    "verifyReport": {
+      "gasUsed": 433444,
+      "tx": "0x03b733c3af4c20c55633994db6d16b7f3ab25b62f94ab3f50acfd8531addb339"
+    }
+  }
+}

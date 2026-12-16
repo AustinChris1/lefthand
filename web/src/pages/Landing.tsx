@@ -6,6 +6,7 @@ import {
 } from 'lucide-react'
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
+import { Readiness } from '../components/Readiness'
 import { ActivityFeed } from '../components/ActivityFeed'
 import { Logo, Mark } from '../components/Mark'
 import { CountUp, Rise, ThemeToggle, cx } from '../components/ui'
@@ -363,6 +364,7 @@ export default function Landing() {
       <HowItWorks />
       <DedupDemo />
       <Matrix />
+      <Readiness />
       <Stack />
       <section className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
         <Rise>

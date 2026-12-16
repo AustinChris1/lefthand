@@ -19,6 +19,8 @@
   --color-on-accent: var(--on-accent);
   --color-ok: var(--ok);
   --color-warn: var(--warn);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
 }
 
 :root {
@@ -35,6 +37,9 @@
   --accent-deep: #085c51;
   --accent-2: #b07a0c;
   --on-accent: #ffffff;
+  /* Chart slots, validated for CVD and contrast on the panel surface */
+  --chart-1: #00826f;
+  --chart-2: #b07a0c;
   color-scheme: light;
 }
 
@@ -43,6 +48,8 @@
   --accent-deep: #1fa08a;
   --accent-2: #e8b04a;
   --on-accent: #0b1210;
+  --chart-1: #1fa890;
+  --chart-2: #c08a22;
 }
 
 

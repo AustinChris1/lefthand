@@ -1,3 +1,7 @@
 # Lefthand web
 
-See the [root README](../README.md). `pnpm dev` to run; addresses come from `src/deployment.json` or `VITE_*` env vars.
+- `pnpm dev` runs the app.
+- `pnpm test` runs the web tests.
+- Contract addresses come from `src/deployment.json` or the `VITE_*` variables in `.env.example`.
+
+See the [root README](../README.md).

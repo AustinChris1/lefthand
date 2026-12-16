@@ -32,7 +32,7 @@ export function AclStrip({ label, handle, parties }: { label: string; handle?: H
         <Lock className="size-3.5 text-accent" />
         <span className="font-semibold">{label}</span>
         <span className="cipher text-xs text-muted">{handle ? `${handle.slice(0, 10)}…` : ''}</span>
-        <span className="ml-auto text-[11px] text-muted">live from Zama ACL</span>
+        <span className="ml-auto hidden text-[11px] text-muted sm:inline">live from Zama ACL</span>
       </div>
       <div className="flex flex-wrap gap-2">
         {cols.map((c, i) => {

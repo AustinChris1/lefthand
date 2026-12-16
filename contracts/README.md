@@ -1,3 +1,7 @@
 # Lefthand contracts
 
-See the [root README](../README.md). `npm test` runs the suite; `npm run deploy:bscTestnet` deploys and exports addresses to the web app.
+- `npm test` runs the 14 contract tests.
+- `npm run deploy:bscTestnet` deploys to BSC testnet and writes the addresses into the web app.
+- `node scripts/benchmark-scale.ts 60` measures enroll gas on testnet.
+
+See the [root README](../README.md).
